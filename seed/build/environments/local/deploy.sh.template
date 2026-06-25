@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# environments/local/deploy.sh — the actual deploy command for `local`
+#
+# PROJECT-OWNED. This is a stub. Replace the body with how you bring the
+# build up locally (run the container, start the dev server, sync to a
+# local target). Run /setup-deploy to fill it in.
+#
+# Available exported vars (set by the pipeline + env.sh):
+#   $ENVIRONMENT, $DEPLOY_TAG, $DEPLOY_USER, $DEPLOY_TIMESTAMP
+#   $PUBLISH_TO, $DEPLOY_TO — registry / compute targets for this env
+#   $IMAGE_NAME, $REGISTRY, plus anything env.sh exports
+#
+# Examples:
+#   Container:  docker run -d -p 3000:3000 "$IMAGE_NAME:$DEPLOY_TAG"
+#   Web:        npm run preview
+#   Static:     python3 -m http.server 8080 --directory dist
+
+set -euo pipefail
+
+echo "environments/local/deploy.sh is unconfigured — fill me in."
+echo "Run /setup-deploy or edit this file directly."
+echo "  Env: ${ENVIRONMENT:-local}  Tag: ${DEPLOY_TAG:-untagged}"
+exit 1

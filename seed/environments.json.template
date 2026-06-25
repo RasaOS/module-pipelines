@@ -1,0 +1,17 @@
+{
+  "default": "local",
+  "environments": {
+    "local": {
+      "description": "Local development / emulator",
+      "env_file": ".env",
+      "publish_to": null,
+      "deploy_to": null
+    },
+    "prod": {
+      "description": "Production",
+      "env_file": ".env.production",
+      "publish_to": null,
+      "deploy_to": null
+    }
+  }
+}

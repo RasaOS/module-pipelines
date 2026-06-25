@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# environments/prod/deploy.sh — the actual deploy command for `prod`
+#
+# PROJECT-OWNED. This is a stub. Replace the body with your real prod
+# deploy command(s). Run /setup-deploy to fill it in.
+#
+# Available exported vars (set by the pipeline + env.sh):
+#   $ENVIRONMENT, $DEPLOY_TAG, $DEPLOY_USER, $DEPLOY_TIMESTAMP
+#   $PUBLISH_TO, $DEPLOY_TO — registry / compute targets for this env
+#   $IMAGE_NAME, $REGISTRY, plus anything env.sh exports
+#
+# Examples by target:
+#
+# Firebase Hosting:
+#   firebase deploy --only hosting --project "$FIREBASE_PROJECT"
+#
+# Azure Kubernetes (kubectl):
+#   az aks get-credentials -n "$AKS_CLUSTER" -g "$AKS_RESOURCE_GROUP"
+#   kubectl set image deployment/myapp myapp="$REGISTRY/$IMAGE_NAME:$DEPLOY_TAG" -n "$AKS_NAMESPACE"
+#   kubectl rollout status deployment/myapp -n "$AKS_NAMESPACE"
+#
+# Static (S3 / CDN):
+#   aws s3 sync dist/ "s3://$BUCKET" --delete
+#   aws cloudfront create-invalidation --distribution-id "$CF_ID" --paths '/*'
+
+set -euo pipefail
+
+echo "environments/prod/deploy.sh is unconfigured — fill me in."
+echo "Run /setup-deploy or edit this file directly."
+echo "  Env: ${ENVIRONMENT:-prod}  Tag: ${DEPLOY_TAG:-untagged}"
+exit 1

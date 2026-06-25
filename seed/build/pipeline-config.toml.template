@@ -1,0 +1,22 @@
+# pipeline-config.toml — project-level pipeline configuration
+#
+# PROJECT-OWNED (seeded once). Read by /setup-deploy and, optionally, by
+# stages that prefer declarative config over env vars. /setup-deploy walks
+# through filling this in. The [environments] list MUST match the keys in
+# .claude/environments.json.
+
+[project]
+name = "myproject"
+type = "web"                       # web / ios / container / library / mixed
+
+[environments]
+list = ["local", "prod"]           # must match .claude/environments.json keys
+requires_approval = ["prod"]
+
+[tests]
+# Soft reference to rasa.module.tests — suite names it reads when mounted.
+default_suite = "pre-deploy"
+prod_suite = "prod-gate"
+
+[hooks]
+post_deploy = ""                   # optional: e.g. scripts/notify-slack.sh

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# 20-build.sh — produce the deployable artifact
+#
+# PROJECT-OWNED. This is a stub. Replace the body with your build command.
+# Run /setup-deploy to fill it in interactively.
+#
+# Examples:
+#   Web:        npm ci && npm run build
+#   iOS:        xcodebuild archive -scheme MyApp -archivePath build/MyApp.xcarchive
+#   Container:  docker build -t "$IMAGE_NAME:$DEPLOY_TAG" .
+#   Python:     python -m build
+#
+# If your project has no build step, replace everything below with: exit 0
+#
+# $1 = environment name
+
+set -euo pipefail
+ENV="${1:?missing environment}"
+
+echo "20-build.sh is unconfigured — fill me in."
+echo "Run /setup-deploy or edit this file directly."
+echo "  Env: $ENV"
+echo "  Tag: ${DEPLOY_TAG:-untagged}"
+
+# Stub exits non-zero so /build hard-stops instead of shipping nothing.
+exit 1

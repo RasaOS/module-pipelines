@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# 10-preflight.sh — checks before doing anything
+#
+# PROJECT-OWNED. This is a stub. Wire the gates your project needs.
+# The default below requires a clean working tree, and prompts for
+# approval before a prod deploy. Customize per project (tag-matches,
+# secrets-present, branch-name, staging-healthy, …).
+#
+# $1 = environment name (local / staging / prod / ...)
+
+set -euo pipefail
+ENV="${1:?missing environment}"
+
+GATES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../gates" && pwd)"
+
+# ─── Always: working tree must be clean ────────────────────────────────────
+"$GATES_DIR/git-clean.sh"
+
+# ─── Tag-matches gate (uncomment if your project releases by tag) ──────────
+# "$GATES_DIR/tag-matches.sh"
+
+# ─── Production gates (uncomment + add an approval.sh gate for prod) ───────
+# case "$ENV" in
+#   prod|production)
+#     "$GATES_DIR/approval.sh" "Deploy ${DEPLOY_TAG:-?} to production?"
+#     ;;
+# esac
+
+echo "Preflight OK for env: $ENV"

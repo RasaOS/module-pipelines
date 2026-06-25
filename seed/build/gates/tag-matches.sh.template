@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# gates/tag-matches.sh — refuse if HEAD is not on a matching annotated tag
+#
+# PROJECT-OWNED. Use for projects that release by tag. Customize the tag
+# regex per your versioning convention.
+#
+# Default: HEAD must be on a tag matching v<MAJOR>.<MINOR>.<PATCH>,
+# optionally carrying a -<shortsha>-<env> build-stamp suffix (see
+# pipeline-rules.md → the version string). Override TAG_REGEX for other
+# conventions.
+
+set -euo pipefail
+
+TAG_REGEX="${TAG_REGEX:-^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9a-f]+-[a-z0-9]+)?$}"
+
+CURRENT_TAG="$(git describe --exact-match --tags HEAD 2>/dev/null || true)"
+
+if [[ -z "$CURRENT_TAG" ]]; then
+  echo "✗ HEAD is not on a tag. Tagged deploys must run from a tagged commit."
+  exit 1
+fi
+
+if ! [[ "$CURRENT_TAG" =~ $TAG_REGEX ]]; then
+  echo "✗ Tag '$CURRENT_TAG' does not match expected pattern: $TAG_REGEX"
+  exit 1
+fi
+
+echo "tag-matches gate OK: $CURRENT_TAG"

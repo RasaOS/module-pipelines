@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# 50-deploy.sh — invoke the environment-specific deploy command
+#
+# PROJECT-OWNED, but GENERIC by design — you usually don't edit this.
+# It delegates to environments/<env>/deploy.sh. Keep environment-specific
+# deploy logic in that file, not here.
+#
+# SOFT REFERENCE to rasa.module.releases: this stage is the command the
+# releases module's /release invokes as its deploy step. A project that
+# mounts both points its release-gate.md DEPLOY_CMD at:
+#   bash build/stages/50-deploy.sh --env prod
+#
+# $DEPLOY_TO — this environment's deploy-target name from
+# .claude/environments.json — is exported and available to deploy.sh.
+#
+# $1 = environment name
+
+set -euo pipefail
+ENV="${1:?missing environment}"
+
+DEPLOY_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../environments/$ENV" && pwd)/deploy.sh"
+
+if [[ ! -x "$DEPLOY_SCRIPT" ]]; then
+  if [[ ! -f "$DEPLOY_SCRIPT" ]]; then
+    echo "ERROR: deploy script not found: $DEPLOY_SCRIPT"
+  else
+    echo "ERROR: deploy script not executable: $DEPLOY_SCRIPT"
+    echo "Run: chmod +x $DEPLOY_SCRIPT"
+  fi
+  exit 1
+fi
+
+exec "$DEPLOY_SCRIPT"

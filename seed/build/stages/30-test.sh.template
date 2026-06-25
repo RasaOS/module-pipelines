@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# 30-test.sh — run the test suite for this environment
+#
+# PROJECT-OWNED. This is a stub.
+#
+# SOFT REFERENCE to rasa.module.tests: if that module is mounted, point
+# this stage at one of its suites (e.g. tests/suites/pre-deploy.md, or
+# prod-gate for prod). If it is NOT mounted, run a raw test command
+# instead, or leave this as a no-op (exit 0) if there are no tests yet.
+#
+# Examples:
+#   tests module:  bash .claude/skills/test/run-suite.sh tests/suites/pre-deploy.md "$1"
+#   raw web:       npm test
+#   raw container: make test
+#   no tests yet:  exit 0
+#
+# $1 = environment name
+
+set -euo pipefail
+ENV="${1:?missing environment}"
+
+echo "30-test.sh is unconfigured — fill me in (or set 'exit 0' if no tests)."
+echo "Run /setup-deploy or edit this file directly."
+echo "  Env: $ENV"
+
+# Stub exits 0 so a project with no tests can run the pipeline immediately;
+# /setup-deploy wires a real test command (or a tests-module suite) here.
+exit 0
